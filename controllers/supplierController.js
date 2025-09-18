@@ -1,24 +1,18 @@
 const Supplier = require("../models/Supplier");
 
-// Danh sách supplier
+// Trang danh sách nhà cung cấp
 exports.index = async(req, res) => {
-    try {
-        const suppliers = await Supplier.find();
-        res.render("suppliers/index", { suppliers });
-    } catch (err) {
-        console.error(err);
-        res.status(500).send("Error loading suppliers");
-    }
+    const suppliers = await Supplier.find();
+    res.render("suppliers/index", { suppliers });
 };
 
-// Form thêm mới
+// Form thêm nhà cung cấp
 exports.newForm = (req, res) => {
     res.render("suppliers/form", { supplier: {}, action: "/suppliers/create" });
 };
 
 // Tạo mới
 exports.create = async(req, res) => {
-    console.log("Form data:", req.body); // thêm dòng này để kiểm tra
     try {
         await Supplier.create(req.body);
         res.redirect("/suppliers");
@@ -28,35 +22,20 @@ exports.create = async(req, res) => {
     }
 };
 
-// Form chỉnh sửa
+// Form sửa
 exports.editForm = async(req, res) => {
-    try {
-        const supplier = await Supplier.findById(req.params.id);
-        res.render("suppliers/form", { supplier, action: `/suppliers/${req.params.id}/update` });
-    } catch (err) {
-        console.error(err);
-        res.status(500).send("Error loading edit form");
-    }
+    const supplier = await Supplier.findById(req.params.id);
+    res.render("suppliers/form", { supplier, action: `/suppliers/${req.params.id}/update` });
 };
 
 // Cập nhật
 exports.update = async(req, res) => {
-    try {
-        await Supplier.findByIdAndUpdate(req.params.id, req.body);
-        res.redirect("/suppliers");
-    } catch (err) {
-        console.error("Error updating supplier:", err.message);
-        res.status(500).send("Error updating supplier: " + err.message);
-    }
+    await Supplier.findByIdAndUpdate(req.params.id, req.body);
+    res.redirect("/suppliers");
 };
 
 // Xóa
 exports.delete = async(req, res) => {
-    try {
-        await Supplier.findByIdAndDelete(req.params.id);
-        res.redirect("/suppliers");
-    } catch (err) {
-        console.error("Error deleting supplier:", err.message);
-        res.status(500).send("Error deleting supplier: " + err.message);
-    }
+    await Supplier.findByIdAndDelete(req.params.id);
+    res.redirect("/suppliers");
 };

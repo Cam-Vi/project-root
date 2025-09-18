@@ -1,6 +1,8 @@
-export const ensureAuth = (req, res, next) => {
-    if (!req.session.user) {
-        return res.redirect("/auth/login");
+module.exports = {
+    ensureAuthenticated: (req, res, next) => {
+        if (req.session && req.session.userId) {
+            return next();
+        }
+        res.redirect("login");
     }
-    next();
 };

@@ -2,15 +2,16 @@ const express = require("express");
 const router = express.Router();
 const authController = require("../controllers/authController");
 
-// Đăng ký
-router.get("/register", (req, res) => res.render("register"));
+router.get("/register", authController.registerForm);
 router.post("/register", authController.register);
 
-// Đăng nhập
-router.get("/login", (req, res) => res.render("login"));
+router.get("/login", authController.loginForm);
 router.post("/login", authController.login);
+// Form forgot password
+router.get("/forgot", authController.forgotForm);
 
-// Đăng xuất
+// Xử lý gửi email reset password (POST)
+router.post("/forgot", authController.forgotPassword);
 router.get("/logout", authController.logout);
 
 module.exports = router;
