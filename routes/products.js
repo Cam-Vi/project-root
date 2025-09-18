@@ -2,11 +2,10 @@ const express = require("express");
 const router = express.Router();
 const productController = require("../controllers/productController");
 
+// Danh sách + filter
+router.get("/", productController.index);
 
-// Danh sách sản phẩm
-router.get("/", productController.getAll);
-
-// Form thêm
+// Form thêm mới
 router.get("/new", productController.newForm);
 
 // Tạo mới
@@ -19,6 +18,6 @@ router.get("/:id/edit", productController.editForm);
 router.post("/:id/update", productController.update);
 
 // Xóa
-router.get("/:id/delete", productController.delete);
+router.post("/:id/delete", productController.delete);
 
 module.exports = router;

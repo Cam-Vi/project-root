@@ -1,29 +1,27 @@
-<%- include('../partials/header', { title: supplier ? 'Edit Supplier' : 'Add Supplier' }) %>
+<%- include('../partials/header', { title: 'Supplier Form' }) %>
 
-    <div class="container mt-4">
-        <h2>
-            <%= supplier ? "Edit Supplier" : "Add Supplier" %>
-        </h2>
+    <h2>
+        <%= supplier._id ? "Edit Supplier" : "New Supplier" %>
+    </h2>
 
-        <form action="<%= supplier ? '/suppliers/' + supplier._id + '?_method=PUT' : '/suppliers' %>" method="POST">
-            <div class="mb-3">
-                <label class="form-label">Name</label>
-                <input type="text" name="name" class="form-control" value="<%= supplier ? supplier.name : '' %>" required>
-            </div>
+    <form action="<%= action %>" method="POST" class="shadow p-4 rounded bg-light">
+        <div class="mb-3">
+            <label for="name" class="form-label">Supplier Name</label>
+            <input type="text" id="name" name="name" class="form-control" value="<%= supplier.name || '' %>" required>
+        </div>
 
-            <div class="mb-3">
-                <label class="form-label">Address</label>
-                <input type="text" name="address" class="form-control" value="<%= supplier ? supplier.address : '' %>">
-            </div>
+        <div class="mb-3">
+            <label for="address" class="form-label">Address</label>
+            <input type="text" id="address" name="address" class="form-control" value="<%= supplier.address || '' %>">
+        </div>
 
-            <div class="mb-3">
-                <label class="form-label">Phone</label>
-                <input type="text" name="phone" class="form-control" value="<%= supplier ? supplier.phone : '' %>">
-            </div>
+        <div class="mb-3">
+            <label for="phone" class="form-label">Phone</label>
+            <input type="text" id="phone" name="phone" class="form-control" value="<%= supplier.phone || '' %>">
+        </div>
 
-            <button type="submit" class="btn btn-primary"><%= supplier ? "Update" : "Create" %></button>
-            <a href="/suppliers" class="btn btn-secondary">Cancel</a>
-        </form>
-    </div>
+        <button type="submit" class="btn btn-primary"><%= supplier._id ? "Update" : "Create" %></button>
+        <a href="/suppliers" class="btn btn-secondary">Cancel</a>
+    </form>
 
     <%- include('../partials/footer') %>

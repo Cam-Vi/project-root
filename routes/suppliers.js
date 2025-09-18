@@ -3,13 +3,13 @@ const router = express.Router();
 const supplierController = require("../controllers/supplierController");
 
 // Danh sách
-router.get("/", supplierController.getAll);
+router.get("/", supplierController.index);
 
-// Thêm
+// Thêm mới
 router.get("/new", supplierController.newForm);
 router.post("/create", supplierController.create);
 
-// Sửa
+// Chỉnh sửa
 router.get("/:id/edit", supplierController.editForm);
 router.post("/:id/update", supplierController.update);
 

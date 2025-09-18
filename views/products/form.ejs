@@ -23,13 +23,11 @@
         <div class="mb-3">
             <label for="supplierId" class="form-label">Supplier</label>
             <select id="supplierId" name="supplierId" class="form-select">
-    <option value="">-- Select Supplier --</option>
-    <% suppliers.forEach(supplier => { %>
-      <option value="<%= supplier._id %>" <%= product.supplierId && product.supplierId.equals(supplier._id) ? "selected" : "" %>>
-        <%= supplier.name %>
-      </option>
-    <% }) %>
-  </select>
+            <option value="">-- Select Supplier --</option>
+            <% suppliers.forEach(supplier => { %>
+                <option value="<%= supplier._id %>" <%= product.supplierId && product.supplierId.equals(supplier._id) ? "selected" : "" %>><%= supplier.name %></option>
+            <% }) %>
+        </select>
         </div>
 
         <button type="submit" class="btn btn-primary"><%= product._id ? "Update" : "Create" %></button>
