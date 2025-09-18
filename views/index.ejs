@@ -1,0 +1,49 @@
+<%- include('./partials/header', { title: 'Home' }) %>
+
+    <h2 class="mb-4">Welcome to My Shop</h2>
+
+    <form method="GET" action="/" class="row g-3 mb-4">
+        <div class="col-md-4">
+            <input type="text" name="search" class="form-control" placeholder="Search product..." value="<%= search || '' %>">
+        </div>
+        <div class="col-md-4">
+            <select name="supplier" class="form-select">
+      <option value="">-- Filter by Supplier --</option>
+      <% suppliers.forEach(s => { %>
+        <option value="<%= s._id %>" <%= supplier == s._id ? "selected" : "" %>>
+          <%= s.name %>
+        </option>
+      <% }) %>
+    </select>
+        </div>
+        <div class="col-md-4">
+            <button class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    <table class="table table-bordered">
+        <thead class="table-dark">
+            <tr>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Supplier</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% products.forEach(p => { %>
+                <tr>
+                    <td>
+                        <%= p.name %>
+                    </td>
+                    <td>$
+                        <%= p.price.toFixed(2) %>
+                    </td>
+                    <td>
+                        <%= p.supplierId ? p.supplierId.name : "N/A" %>
+                    </td>
+                </tr>
+                <% }) %>
+        </tbody>
+    </table>
+
+    <%- include('./partials/footer') %>
